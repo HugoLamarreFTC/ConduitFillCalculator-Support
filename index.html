@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conduit Fill Calculator — Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAFAF8;
+      --surface: #FFFFFF;
+      --text: #1A1A1A;
+      --text-secondary: #6B6B6B;
+      --accent: #0A84FF;
+      --accent-soft: #E8F2FF;
+      --border: #E8E8E6;
+      --radius: 14px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 80px 24px 120px;
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .app-icon {
+      width: 88px;
+      height: 88px;
+      border-radius: 20px;
+      margin: 0 auto 24px;
+      display: block;
+      box-shadow: 0 8px 32px rgba(10, 132, 255, 0.2);
+    }
+
+    .header h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .header .tagline {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      font-weight: 300;
+    }
+
+    /* ── Contact card ── */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 32px;
+    }
+
+    .contact-card h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .contact-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .email-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .email-link:hover {
+      background: #D4E8FF;
+      transform: translateY(-1px);
+    }
+
+    .email-link svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ── FAQ ── */
+    .faq { margin-bottom: 32px; }
+
+    .faq h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 8px;
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+
+    details[open] {
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    summary {
+      padding: 18px 24px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: '+';
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      font-weight: 300;
+      transition: transform 0.2s;
+    }
+
+    details[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    details .answer {
+      padding: 0 24px 18px;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      line-height: 1.7;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 500px) {
+      .page { padding: 48px 18px 80px; }
+      .header h1 { font-size: 1.6rem; }
+      .contact-card, details { padding: 24px; }
+      summary { padding: 16px 20px; }
+      details .answer { padding: 0 20px 16px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- ━━ Header ━━ -->
+    <header class="header">
+      <img class="app-icon" src="AppIconConduit.png" alt="Conduit Fill Calculator icon">
+      <h1>Conduit Fill Calculator</h1>
+      <p class="tagline">Calculate conduit fill percentages per NEC &amp; CEC electrical codes.</p>
+    </header>
+
+    <!-- ━━ Contact ━━ -->
+    <section class="contact-card">
+      <h2>Get in Touch</h2>
+      <p>Have a question, found a bug, or want to request a feature? We typically respond within 24&nbsp;hours.</p>
+      <a class="email-link" href="mailto:forthemcreation@gmail.com">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        forthemcreation@gmail.com
+      </a>
+    </section>
+
+    <!-- ━━ FAQ ━━ -->
+    <section class="faq">
+      <h2>Frequently Asked Questions</h2>
+
+      <details>
+        <summary>Which electrical codes are supported?</summary>
+        <div class="answer">Conduit Fill Calculator supports both the <strong>National Electrical Code (NEC)</strong> and the <strong>Canadian Electrical Code (CEC)</strong>. Fill limits follow NEC Chapter 9 Table 1 and CEC Table 8: 53% for 1 conductor, 31% for 2, and 40% for 3 or more.</div>
+      </details>
+
+      <details>
+        <summary>What conduit types are available?</summary>
+        <div class="answer">The app supports <strong>EMT</strong> (Electrical Metallic Tubing), <strong>PVC Schedule 40</strong>, <strong>PVC Schedule 80</strong>, <strong>IMC</strong> (Intermediate Metal Conduit), and <strong>RMC</strong> (Rigid Metal Conduit). Conduit availability adjusts based on the selected code standard — for example, IMC is not available under the CEC.</div>
+      </details>
+
+      <details>
+        <summary>What wire types and gauges are included?</summary>
+        <div class="answer">For NEC: <strong>THHN, THWN, XHHW, USE,</strong> and <strong>RHW</strong>. For CEC: <strong>T90, RW90,</strong> and <strong>RPV90</strong>. Wire gauges range from 14 AWG up to 750 kcmil. All wire cross-sectional areas are sourced from NEC Table 5 and CEC Tables 6B/6K.</div>
+      </details>
+
+      <details>
+        <summary>What are the different input modes?</summary>
+        <div class="answer">The app offers two input modes. <strong>Wires</strong> mode lets you specify a single wire type, gauge, and count. <strong>Circuits</strong> mode automatically computes the number of conductors based on your circuit type (e.g., single-phase, three-phase) including the equipment ground. You can also use <strong>Mixed Wire</strong> mode to add multiple wire type and gauge combinations in a single conduit.</div>
+      </details>
+
+      <details>
+        <summary>What do the fill targets mean?</summary>
+        <div class="answer">Fill targets let you choose how aggressively you fill the conduit. <strong>Code Max (40%)</strong> uses the maximum fill allowed by code for 3+ conductors. <strong>Conservative (35%)</strong> gives a small margin below code max. <strong>Easy Pull (30%)</strong> provides extra room for easier wire pulling. The capacity and conduit sizing features respect whichever target you select.</div>
+      </details>
+
+      <details>
+        <summary>What is the ampacity derating warning?</summary>
+        <div class="answer">When you have 4 or more current-carrying conductors in a conduit, the app displays an ampacity derating warning per <strong>NEC 310.15(C)(1)</strong> or <strong>CEC Rule 4-004</strong>. This reminds you that conductor ampacity must be reduced by a specific adjustment factor, which the app shows based on the number of conductors.</div>
+      </details>
+
+      <details>
+        <summary>Can I calculate what conduit size I need?</summary>
+        <div class="answer">Yes. The conduit sizing feature shows you which conduit sizes will accommodate your selected wires within the active fill target. It lists all compatible sizes across the available conduit types so you can choose the best option for your installation.</div>
+      </details>
+
+      <details>
+        <summary>Can I save and review past calculations?</summary>
+        <div class="answer">Yes. Every calculation is automatically saved to your history (up to the 50 most recent entries). You can review past results at any time, and clear individual entries or the entire history whenever you like.</div>
+      </details>
+
+      <details>
+        <summary>Does the app need an internet connection?</summary>
+        <div class="answer">No. Conduit Fill Calculator is fully offline. All code data, conduit dimensions, and wire areas are built into the app. No account, login, or network connection is required.</div>
+      </details>
+
+      <details>
+        <summary>Is my data private?</summary>
+        <div class="answer">Yes. All data stays entirely on your device. The app does not collect, transmit, or share any personal information. There are no analytics, tracking SDKs, or advertising frameworks. See our privacy policy for full details.</div>
+      </details>
+
+      <details>
+        <summary>The app crashed — what should I do?</summary>
+        <div class="answer">First, make sure you're running the latest version from the App Store. If the issue persists, please email us at <strong>forthemcreation@gmail.com</strong> with your device model and iOS version so we can investigate.</div>
+      </details>
+    </section>
+
+    <!-- ━━ Footer ━━ -->
+    <footer>
+      <p>&copy; 2026 ForThemCreation. All rights reserved.</p>
+    </footer>
+
+  </div>
+</body>
+</html>
